@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-market-android-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMarketAndroid",
+  "ontologySha256": "61c9154f629e7092e4c96d52790dfd5f5143c2382422564d1dd040122c6d2624",
+  "ontologyMetadataSha256": "4c1901b2be0497ae46af2b931bdfd388a86e9c9774a657ac478e914c360fd135",
+  "sdkTreeSha256": "6e2651e36231ebd93e56090876fc2fdadc044c1c3714ed7e84ed407832eeff89",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d3988990400c2586f8683c0680a8e28a4e951f5a7f5e519123a26383d195f35c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2ab11a5fb03ae8494a44b50950858d5abd65f32782837b924437699349c4e8c2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f9d2cebfdf76a732ea269cd3ecdfe38dde2cf992d33b575aa0fc401eda5679be"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPoolPair.ts",
+      "sha256": "700e7fb1003fd38a9d025cd05ab4603cdc8edeffbd5f0fcd51789ca7557c2fe3"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeConsentGrant.ts",
+      "sha256": "508ead9d0ed521e85481d50bd650168eff45dfb6fb066e2c1ab720b8cca312c6"
+    },
+    {
+      "path": "sdk/ontology/actions/runDeployGate.ts",
+      "sha256": "7f691efe969a29851a1e850ee9ff0a5b825dc63e5ebbeb31c8d02b35ed6ed250"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleDisabledFeature.ts",
+      "sha256": "a9e7d8bb90467ae567b5a47938efc97fe6fc759552d44dc71b8c21a2a9cd228b"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyBlockDigest.ts",
+      "sha256": "6077bb286e9c6803e7a20671419e8f5ae1f35c6c6913f19fce5cedac123c6eb9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4b361d6cd58bd997ec8dfd269fa73cc26894e0e039aa4cefaa67e1d66d2a8ae8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "219aaa3c7b0a84b281af1d4cd43c7d18d9a351f1d9fe0b7062ee67891fa385d6"
+    },
+    {
+      "path": "sdk/ontology/objects/DeployGateCheck.ts",
+      "sha256": "488e79639ece94f7d17203370219a832d108fb7bb4c6b3c2ac367b5df982c170"
+    },
+    {
+      "path": "sdk/ontology/objects/DisabledFeatureEntry.ts",
+      "sha256": "ab4dc8ce48790213efc02a7e9d5ae90bd08a8df3d0feb89f9043fcd8d77ecf32"
+    },
+    {
+      "path": "sdk/ontology/objects/KanseiBlockRecord.ts",
+      "sha256": "5b19e15a2a30a7b301dac744f7760e2b671eac9b44b081ec87272c77f04a4a41"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaConsentGrant.ts",
+      "sha256": "cc6add09416954ded96fe0e2b3cdedc40f2d56559779d3fa5d4d1001467a7092"
+    },
+    {
+      "path": "sdk/ontology/objects/PoolPairDefinition.ts",
+      "sha256": "b5bab658aa597db9f322ecce6ed1880552f5a1e1220a1c5787de3be276ff3642"
+    },
+    {
+      "path": "sdk/ontology/objects/ProtocolMessage.ts",
+      "sha256": "5d5d3372f824790f47ab6e0864395ae2f14452c0f84beb850c48c0a5fa0f40a3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
