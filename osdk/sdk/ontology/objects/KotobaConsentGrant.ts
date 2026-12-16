@@ -18,30 +18,33 @@ import type {
 
 export namespace KotobaConsentGrant {
   export type PropertyKeys =
-    | 'consentScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'grantedAt'
-    | 'isActive'
+    | 'grantedScope'
+    | 'isRevoked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'revokedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly protocolMessages: $SingleLinkAccessor<ProtocolMessage>;
-    readonly verifiedBlocks: $SingleLinkAccessor<KanseiBlockRecord>;
+    readonly authorizedBlockRecords: KanseiBlockRecord.ObjectSet;
+    readonly carryingMessage: $SingleLinkAccessor<ProtocolMessage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentScope'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +84,27 @@ export namespace KotobaConsentGrant {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'GrantedScope'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly grantedScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface KotobaConsentGrant extends $ObjectTypeDefinition {
     strictProps: KotobaConsentGrant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaConsentGrant';
-    description: 'An individual consent record issued by the Kotoba broker authorizing a specific data retrieval operation.';
+    description: 'A per-user consent grant issued by the Kotoba broker, authorizing specific data egress operations such as Yataverse reads.';
     displayName: 'Kotoba Consent Grant';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface KotobaConsentGrant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      protocolMessages: $ObjectMetadata.Link<ProtocolMessage, false>;
-      verifiedBlocks: $ObjectMetadata.Link<KanseiBlockRecord, false>;
+      authorizedBlockRecords: $ObjectMetadata.Link<KanseiBlockRecord, true>;
+      carryingMessage: $ObjectMetadata.Link<ProtocolMessage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,9 @@ export interface KotobaConsentGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentScope'
+       *   display name: 'CanonicalTargetId'
        */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +220,27 @@ export interface KotobaConsentGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'GrantedScope'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      grantedScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

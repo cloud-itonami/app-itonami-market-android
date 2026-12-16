@@ -17,23 +17,32 @@ import type {
 
 export namespace ProtocolMessage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRestricted'
+    | 'isAcknowledged'
     | 'messageType'
+    | 'ontologyVerificationState'
     | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'sentAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consentGrants: KotobaConsentGrant.ObjectSet;
+    readonly relatedConsentGrants: KotobaConsentGrant.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +76,9 @@ export namespace ProtocolMessage {
     /**
      *   property status: active
      *
-     *   display name: 'IsRestricted'
+     *   display name: 'IsAcknowledged'
      */
-    readonly isRestricted: $PropType['boolean'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +88,21 @@ export namespace ProtocolMessage {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PayloadDigest'
      */
     readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ProtocolMessage extends $ObjectTypeDefinition {
     strictProps: ProtocolMessage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProtocolMessage';
-    description: 'A message exchanged between the host and guest frames in the Itonami market web UI.';
+    description: 'An inter-component message exchanged between the host and guest frames in the Tauri webview, used for market data and consent coordination.';
     displayName: 'Protocol Message';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface ProtocolMessage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consentGrants: $ObjectMetadata.Link<KotobaConsentGrant, true>;
+      relatedConsentGrants: $ObjectMetadata.Link<KotobaConsentGrant, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +211,9 @@ export interface ProtocolMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRestricted'
+       *   display name: 'IsAcknowledged'
        */
-      isRestricted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +223,21 @@ export interface ProtocolMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PayloadDigest'
        */
       payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

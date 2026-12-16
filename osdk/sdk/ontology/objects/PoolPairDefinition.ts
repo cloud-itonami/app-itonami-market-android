@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KanseiBlockRecord } from './KanseiBlockRecord.js';
-import type { DeployGateCheck } from './DeployGateCheck.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,7 @@ import type {
 
 export namespace PoolPairDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,19 +27,28 @@ export namespace PoolPairDefinition {
     | 'factoryAddress'
     | 'feeTier'
     | 'governanceStatus'
-    | 'poolAddress'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tokenA'
     | 'tokenAdecimals'
+    | 'tokenB'
     | 'tokenBdecimals'
-    | 'tokenPair'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly blockRecords: KanseiBlockRecord.ObjectSet;
-    readonly gateCheck: $SingleLinkAccessor<DeployGateCheck>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,7 +84,7 @@ export namespace PoolPairDefinition {
      *
      *   display name: 'FeeTier'
      */
-    readonly feeTier: $PropType['string'] | undefined;
+    readonly feeTier: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +94,21 @@ export namespace PoolPairDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'PoolAddress'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly poolAddress: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TokenA'
+     */
+    readonly tokenA: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +118,15 @@ export namespace PoolPairDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'TokenBdecimals'
+     *   display name: 'TokenB'
      */
-    readonly tokenBdecimals: $PropType['integer'] | undefined;
+    readonly tokenB: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenPair'
+     *   display name: 'TokenBdecimals'
      */
-    readonly tokenPair: $PropType['string'] | undefined;
+    readonly tokenBdecimals: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface PoolPairDefinition extends $ObjectTypeDefinition {
     strictProps: PoolPairDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PoolPairDefinition';
-    description: 'A Uniswap v3 pool pair (e.g., WETH/USDC at a given fee tier) tracked by the market application.';
+    description: 'A Uniswap v3 pool pair (e.g. WETH/USDC) tracked by the market app, identified by factory address, token order, and fee tier.';
     displayName: 'Pool Pair Definition';
     icon: {
       type: 'blueprint';
@@ -155,19 +178,26 @@ export interface PoolPairDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       blockRecords: $ObjectMetadata.Link<KanseiBlockRecord, true>;
-      gateCheck: $ObjectMetadata.Link<DeployGateCheck, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,7 +233,7 @@ export interface PoolPairDefinition extends $ObjectTypeDefinition {
        *
        *   display name: 'FeeTier'
        */
-      feeTier: $PropertyDef<'string', 'nullable', 'single'>;
+      feeTier: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +243,21 @@ export interface PoolPairDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PoolAddress'
+       *   display name: 'OntologyVerificationState'
        */
-      poolAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TokenA'
+       */
+      tokenA: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +267,15 @@ export interface PoolPairDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TokenBdecimals'
+       *   display name: 'TokenB'
        */
-      tokenBdecimals: $PropertyDef<'integer', 'nullable', 'single'>;
+      tokenB: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenPair'
+       *   display name: 'TokenBdecimals'
        */
-      tokenPair: $PropertyDef<'string', 'nullable', 'single'>;
+      tokenBdecimals: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

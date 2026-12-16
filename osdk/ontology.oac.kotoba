@@ -6,69 +6,77 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-market-android")
   (:iri-base "https://itonami.cloud/ns/itonami-market-kansei#")
-
-  (class :itonami-market-kansei/KanseiBlockRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-market-kansei/DomainGovernedArtifact])
-    (:primary-key :itonami-market-kansei/entityId)
-    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/cid :itonami-market-kansei/observedBlockNumber :itonami-market-kansei/sha256Digest :itonami-market-kansei/verificationPassed :itonami-market-kansei/fetchedAt])
-    (:invariant "Every KanseiBlockRecord with fetchedAt must have at least one active KotobaConsentGrant linked via blockVerifiedByConsent.")
-    (:meaning "Enforces that no external data retrieval occurs without an active KotobaConsentGrant."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-market-kansei/PoolPairDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-market-kansei/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-market-kansei/entityId)
-    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/factoryAddress :itonami-market-kansei/poolAddress :itonami-market-kansei/tokenPair :itonami-market-kansei/feeTier :itonami-market-kansei/tokenAdecimals :itonami-market-kansei/tokenBdecimals])
-    (:invariant "If any DisabledFeatureEntry with reEnableEligible=false exists, no DeployGateCheck may report passed=true.")
-    (:meaning "Determines whether the CI pipeline may deploy to GitHub Pages based on disabled-features state."))
+    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/factoryAddress :itonami-market-kansei/tokenA :itonami-market-kansei/tokenB :itonami-market-kansei/feeTier :itonami-market-kansei/tokenAdecimals :itonami-market-kansei/tokenBdecimals])
+    (:invariant "egressPermitted must be false unless a valid KotobaConsentGrant with matching scope exists and is not revoked.")
+    (:meaning "Governs whether outbound data transmission is permitted under the Green-Cross ADR-2608130100 posture."))
+
+  (class :itonami-market-kansei/KanseiBlockRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-market-kansei/entityId)
+    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/blockHeight :itonami-market-kansei/contentId :itonami-market-kansei/sha256Digest :itonami-market-kansei/verificationStatus :itonami-market-kansei/observedAt :itonami-market-kansei/sourceFeed])
+    (:invariant "A consent grant cannot be both isRevoked=true and have a null revokedAt; once revoked, no further egress is authorized under that grant.")
+    (:meaning "Manages the full lifecycle of a consent grant from issuance through revocation."))
 
   (class :itonami-market-kansei/KotobaConsentGrant
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-market-kansei/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-market-kansei/entityId)
-    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/consentScope :itonami-market-kansei/grantedAt :itonami-market-kansei/revokedAt :itonami-market-kansei/isActive])
-    (:invariant "A ProtocolMessage with isRestricted=true must not appear in any outbound request without a matching KotobaConsentGrant.")
-    (:meaning "Classifies protocol messages as restricted or unrestricted based on disclosure declarations."))
+    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/grantedScope :itonami-market-kansei/grantedAt :itonami-market-kansei/revokedAt :itonami-market-kansei/isRevoked])
+    (:invariant "If any DisabledFeatureEntry.reEnableEligible is false, all DeployGateCheck.passed values must be false for the current pipeline run.")
+    (:meaning "Ensures that CI deployment is blocked whenever any DisabledFeatureEntry exists in the non-empty disabled-features.json."))
 
   (class :itonami-market-kansei/DisabledFeatureEntry
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-market-kansei/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-market-kansei/entityId)
-    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/featureId :itonami-market-kansei/reason :itonami-market-kansei/decisionDate :itonami-market-kansei/reEnableEligible])
-    (:invariant "Every PoolPairDefinition must have at least one KanseiBlockRecord with verificationPassed=true linked via poolPairHasBlockRecord.")
-    (:meaning "Ensures that registered pool pairs match on-chain factory deployments at the observed block."))
+    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/featureId :itonami-market-kansei/reason :itonami-market-kansei/trackingTicket :itonami-market-kansei/disabledAt :itonami-market-kansei/reEnableEligible])
+    (:invariant "verificationStatus must be VERIFIED if and only if sha256Digest matches the CID-derived expected digest; FAILED or PENDING blocks must not b")
+    (:meaning "Binds a KanseiBlockRecord to its cryptographic digest, ensuring tamper-evident verification."))
 
   (class :itonami-market-kansei/DeployGateCheck
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-market-kansei/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-market-kansei/entityId)
-    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/checkName :itonami-market-kansei/passed :itonami-market-kansei/checkedAt :itonami-market-kansei/failureMessage])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A single check performed by the deploy-gate script before allowing Pages deployment."))
+    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/checkName :itonami-market-kansei/passed :itonami-market-kansei/executedAt :itonami-market-kansei/failureMessage])
+    (:invariant "isAcknowledged must be false until payloadDigest is confirmed by the receiving frame; acknowledged messages with mismatched digests must be")
+    (:meaning "Guarantees that inter-frame messages are not tampered with during transit between host and guest."))
 
   (class :itonami-market-kansei/ProtocolMessage
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-market-kansei/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-market-kansei/entityId)
-    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/messageType :itonami-market-kansei/payloadDigest :itonami-market-kansei/sentAt :itonami-market-kansei/isRestricted])
+    (:required [:itonami-market-kansei/entityId :itonami-market-kansei/messageType :itonami-market-kansei/payloadDigest :itonami-market-kansei/sentAt :itonami-market-kansei/isAcknowledged])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A message exchanged between the host and guest frames in the Itonami market web UI."))
-
-  (relation :itonami-market-kansei/blockVerifiedByConsent
-    (:from :itonami-market-kansei/KanseiBlockRecord)
-    (:to :itonami-market-kansei/KotobaConsentGrant)
-    (:foreign-key :itonami-market-kansei/entityId))
+    (:meaning "An inter-component message exchanged between the host and guest frames in the Tauri webview, used for market data and consent coordination."))
 
   (relation :itonami-market-kansei/poolPairHasBlockRecord
     (:from :itonami-market-kansei/PoolPairDefinition)
     (:to :itonami-market-kansei/KanseiBlockRecord)
     (:foreign-key :itonami-market-kansei/entityId))
 
-  (relation :itonami-market-kansei/disabledFeatureBlocksDeploy
+  (relation :itonami-market-kansei/consentGrantAuthorizesEgress
+    (:from :itonami-market-kansei/KotobaConsentGrant)
+    (:to :itonami-market-kansei/KanseiBlockRecord)
+    (:foreign-key :itonami-market-kansei/entityId))
+
+  (relation :itonami-market-kansei/disabledFeatureBlocksDeployGate
     (:from :itonami-market-kansei/DisabledFeatureEntry)
     (:to :itonami-market-kansei/DeployGateCheck)
     (:foreign-key :itonami-market-kansei/entityId))
@@ -78,39 +86,57 @@
     (:to :itonami-market-kansei/KotobaConsentGrant)
     (:foreign-key :itonami-market-kansei/entityId))
 
-  (relation :itonami-market-kansei/deployGateChecksPoolPair
+  (relation :itonami-market-kansei/deployGateCheckVerifiesDisabledFeatures
     (:from :itonami-market-kansei/DeployGateCheck)
-    (:to :itonami-market-kansei/PoolPairDefinition)
+    (:to :itonami-market-kansei/DisabledFeatureEntry)
     (:foreign-key :itonami-market-kansei/entityId))
 
-  (action :itonami-market-kansei/verify-block-digest
-    (:target :itonami-market-kansei/KanseiBlockRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Recompute the SHA-256 digest of a fetched block and update the verificationPassed flag."))
+  (cross-relation :itonami-market-kansei/itonamiMarketKanseiToRepositoryAnchor
+    (:from :itonami-market-kansei/PoolPairDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-market-kansei/repositoryAnchorId))
 
-  (action :itonami-market-kansei/revoke-consent-grant
-    (:target :itonami-market-kansei/KotobaConsentGrant)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark an active Kotoba consent grant as revoked and record the revocation timestamp."))
-
-  (action :itonami-market-kansei/toggle-disabled-feature
-    (:target :itonami-market-kansei/DisabledFeatureEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Enable or disable a feature entry in disabled-features.json, affecting CI deploy eligibility."))
-
-  (action :itonami-market-kansei/run-deploy-gate
-    (:target :itonami-market-kansei/DeployGateCheck)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Execute the deploy-gate script and record pass/fail status for each check."))
+  (cross-relation :itonami-market-kansei/itonamiMarketKanseiToCanonicalParent
+    (:from :itonami-market-kansei/PoolPairDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-market-kansei/canonicalTargetId))
 
   (action :itonami-market-kansei/register-pool-pair
     (:target :itonami-market-kansei/PoolPairDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new Uniswap v3 pool pair with verified factory address and token decimals."))
+    (:meaning "Registers a new Uniswap v3 pool pair by verifying the factory address, token order, and decimals against a confirmed block."))
+
+  (action :itonami-market-kansei/revoke-consent-grant
+    (:target :itonami-market-kansei/KotobaConsentGrant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active Kotoba consent grant, setting isRevoked to true and recording the revocation timestamp."))
+
+  (action :itonami-market-kansei/run-deploy-gate
+    (:target :itonami-market-kansei/DeployGateCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the deploy-gate check suite (disabled-features-empty, disclosures-200) and records pass/fail results."))
+
+  (action :itonami-market-kansei/toggle-disabled-feature
+    (:target :itonami-market-kansei/DisabledFeatureEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds or removes an entry from disabled-features.json, controlling whether CI blocks Pages deployment."))
+
+  (action :itonami-market-kansei/verify-block-digest
+    (:target :itonami-market-kansei/KanseiBlockRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes SHA-256 of the raw Awai FS block in-browser and compares against the published CID to set verificationStatus."))
+
+  (action :itonami-market-kansei/acknowledge-protocol-message
+    (:target :itonami-market-kansei/ProtocolMessage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a protocol message as acknowledged by the receiving frame, enabling downstream consent or data flow."))
 
 )

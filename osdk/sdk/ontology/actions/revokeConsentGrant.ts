@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeConsentGrant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consentScope: {
-      displayName: 'ConsentScope';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +53,29 @@ export namespace revokeConsentGrant {
       nullable: false;
       type: 'timestamp';
     };
-    isActive: {
-      displayName: 'IsActive';
+    grantedScope: {
+      displayName: 'GrantedScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isRevoked: {
+      displayName: 'IsRevoked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     revokedAt: {
       displayName: 'RevokedAt';
@@ -80,10 +98,10 @@ export namespace revokeConsentGrant {
   };
 
   /**
-   * Mark an active Kotoba consent grant as revoked and record the revocation timestamp.
+   * Revokes an active Kotoba consent grant, setting isRevoked to true and recording the revocation timestamp.
    */
   export interface Params {
-    readonly consentScope: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +115,13 @@ export namespace revokeConsentGrant {
 
     readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly grantedScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly revokedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +133,7 @@ export namespace revokeConsentGrant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an active Kotoba consent grant as revoked and record the revocation timestamp.
+     * Revokes an active Kotoba consent grant, setting isRevoked to true and recording the revocation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeConsentGrant.Params,
@@ -124,20 +148,23 @@ export namespace revokeConsentGrant {
 }
 
 /**
- * Mark an active Kotoba consent grant as revoked and record the revocation timestamp.
+ * Revokes an active Kotoba consent grant, setting isRevoked to true and recording the revocation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} consentScope
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} grantedScope
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} revokedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace revokeConsentGrant {
 export interface revokeConsentGrant extends ActionDefinition<revokeConsentGrant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeConsentGrant';
-    description: 'Mark an active Kotoba consent grant as revoked and record the revocation timestamp.';
+    description: 'Revokes an active Kotoba consent grant, setting isRevoked to true and recording the revocation timestamp.';
     displayName: 'Revoke Consent Grant';
     modifiedEntities: {
       KotobaConsentGrant: {

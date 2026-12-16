@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyBlockDigest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cid: {
-      displayName: 'Cid';
+    blockHeight: {
+      displayName: 'BlockHeight';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentId: {
+      displayName: 'ContentId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,28 +53,40 @@ export namespace verifyBlockDigest {
       nullable: false;
       type: 'string';
     };
-    fetchedAt: {
-      displayName: 'FetchedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    observedBlockNumber: {
-      displayName: 'ObservedBlockNumber';
+    observedAt: {
+      displayName: 'ObservedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sha256Digest: {
       displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    sourceFeed: {
+      displayName: 'SourceFeed';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,19 +101,23 @@ export namespace verifyBlockDigest {
       nullable: false;
       type: 'string';
     };
-    verificationPassed: {
-      displayName: 'VerificationPassed';
+    verificationStatus: {
+      displayName: 'VerificationStatus';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
   };
 
   /**
-   * Recompute the SHA-256 digest of a fetched block and update the verificationPassed flag.
+   * Computes SHA-256 of the raw Awai FS block in-browser and compares against the published CID to set verificationStatus.
    */
   export interface Params {
-    readonly cid: ActionParam.PrimitiveType<'string'>;
+    readonly blockHeight: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +127,29 @@ export namespace verifyBlockDigest {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fetchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedBlockNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sha256Digest: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceFeed?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly verificationStatus?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute the SHA-256 digest of a fetched block and update the verificationPassed flag.
+     * Computes SHA-256 of the raw Awai FS block in-browser and compares against the published CID to set verificationStatus.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyBlockDigest.Params,
@@ -132,29 +164,33 @@ export namespace verifyBlockDigest {
 }
 
 /**
- * Recompute the SHA-256 digest of a fetched block and update the verificationPassed flag.
+ * Computes SHA-256 of the raw Awai FS block in-browser and compares against the published CID to set verificationStatus.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cid
+ * @param {ActionParam.PrimitiveType<"integer">} blockHeight
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [fetchedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} observedBlockNumber
+ * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sha256Digest
+ * @param {ActionParam.PrimitiveType<"string">} [sourceFeed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verificationPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [verificationStatus]
  */
 export interface verifyBlockDigest extends ActionDefinition<verifyBlockDigest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyBlockDigest';
-    description: 'Recompute the SHA-256 digest of a fetched block and update the verificationPassed flag.';
+    description: 'Computes SHA-256 of the raw Awai FS block in-browser and compares against the published CID to set verificationStatus.';
     displayName: 'Verify Block Digest';
     modifiedEntities: {
       KanseiBlockRecord: {

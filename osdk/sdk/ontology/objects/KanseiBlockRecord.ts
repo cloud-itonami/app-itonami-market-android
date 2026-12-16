@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaConsentGrant } from './KotobaConsentGrant.js';
 import type { PoolPairDefinition } from './PoolPairDefinition.js';
+import type { KotobaConsentGrant } from './KotobaConsentGrant.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +18,25 @@ import type {
 
 export namespace KanseiBlockRecord {
   export type PropertyKeys =
-    | 'cid'
+    | 'blockHeight'
+    | 'canonicalTargetId'
+    | 'contentId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fetchedAt'
     | 'governanceStatus'
-    | 'observedBlockNumber'
+    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sha256Digest'
+    | 'sourceFeed'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationPassed';
+    | 'verificationStatus';
 
   export interface Links {
-    readonly consentGrants: KotobaConsentGrant.ObjectSet;
+    readonly authorizingGrant: $SingleLinkAccessor<KotobaConsentGrant>;
     readonly poolPair: $SingleLinkAccessor<PoolPairDefinition>;
   }
 
@@ -40,9 +44,21 @@ export namespace KanseiBlockRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Cid'
+     *   display name: 'BlockHeight'
      */
-    readonly cid: $PropType['string'] | undefined;
+    readonly blockHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentId'
+     */
+    readonly contentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +86,39 @@ export namespace KanseiBlockRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FetchedAt'
-     */
-    readonly fetchedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservedBlockNumber'
+     *   display name: 'ObservedAt'
      */
-    readonly observedBlockNumber: $PropType['integer'] | undefined;
+    readonly observedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Sha256Digest'
      */
     readonly sha256Digest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceFeed'
+     */
+    readonly sourceFeed: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +134,9 @@ export namespace KanseiBlockRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationPassed'
+     *   display name: 'VerificationStatus'
      */
-    readonly verificationPassed: $PropType['boolean'] | undefined;
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +167,7 @@ export interface KanseiBlockRecord extends $ObjectTypeDefinition {
     strictProps: KanseiBlockRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KanseiBlockRecord';
-    description: 'A raw Awai FS-compatible block fetched from Yataverse and verified in-browser via SHA-256.';
+    description: 'An observed Ethereum block containing Awai FS-compatible raw block data, verified via SHA-256 digest against the published CID.';
     displayName: 'Kansei Block Record';
     icon: {
       type: 'blueprint';
@@ -148,13 +176,13 @@ export interface KanseiBlockRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consentGrants: $ObjectMetadata.Link<KotobaConsentGrant, true>;
+      authorizingGrant: $ObjectMetadata.Link<KotobaConsentGrant, false>;
       poolPair: $ObjectMetadata.Link<PoolPairDefinition, false>;
     };
     pluralDisplayName: '';
@@ -164,9 +192,21 @@ export interface KanseiBlockRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Cid'
+       *   display name: 'BlockHeight'
        */
-      cid: $PropertyDef<'string', 'nullable', 'single'>;
+      blockHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentId'
+       */
+      contentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +234,39 @@ export interface KanseiBlockRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FetchedAt'
-       */
-      fetchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedBlockNumber'
+       *   display name: 'ObservedAt'
        */
-      observedBlockNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Sha256Digest'
        */
       sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceFeed'
+       */
+      sourceFeed: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +282,9 @@ export interface KanseiBlockRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationPassed'
+       *   display name: 'VerificationStatus'
        */
-      verificationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KanseiBlockRecord';
     status: 'ACTIVE';

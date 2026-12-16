@@ -17,23 +17,34 @@ import type {
 
 export namespace DisabledFeatureEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionDate'
+    | 'disabledAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'featureId'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'reason'
     | 'reEnableEligible'
+    | 'repositoryAnchorId'
+    | 'trackingTicket'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gateChecks: DeployGateCheck.ObjectSet;
+    readonly blockingChecks: DeployGateCheck.ObjectSet;
+    readonly verifyingCheck: $SingleLinkAccessor<DeployGateCheck>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +54,9 @@ export namespace DisabledFeatureEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionDate'
+     *   display name: 'DisabledAt'
      */
-    readonly decisionDate: $PropType['timestamp'] | undefined;
+    readonly disabledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +90,12 @@ export namespace DisabledFeatureEntry {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Reason'
      */
     readonly reason: $PropType['string'] | undefined;
@@ -88,6 +105,18 @@ export namespace DisabledFeatureEntry {
      *   display name: 'ReEnableEligible'
      */
     readonly reEnableEligible: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrackingTicket'
+     */
+    readonly trackingTicket: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +159,7 @@ export interface DisabledFeatureEntry extends $ObjectTypeDefinition {
     strictProps: DisabledFeatureEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DisabledFeatureEntry';
-    description: 'A machine-readable entry in disabled-features.json that blocks CI deployment when the referenced feature is unavailable.';
+    description: 'A machine-readable entry in disabled-features.json that blocks CI deployment until the feature is re-enabled.';
     displayName: 'Disabled Feature Entry';
     icon: {
       type: 'blueprint';
@@ -139,18 +168,25 @@ export interface DisabledFeatureEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateChecks: $ObjectMetadata.Link<DeployGateCheck, true>;
+      blockingChecks: $ObjectMetadata.Link<DeployGateCheck, true>;
+      verifyingCheck: $ObjectMetadata.Link<DeployGateCheck, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +196,9 @@ export interface DisabledFeatureEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionDate'
+       *   display name: 'DisabledAt'
        */
-      decisionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      disabledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +232,12 @@ export interface DisabledFeatureEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Reason'
        */
       reason: $PropertyDef<'string', 'nullable', 'single'>;
@@ -205,6 +247,18 @@ export interface DisabledFeatureEntry extends $ObjectTypeDefinition {
        *   display name: 'ReEnableEligible'
        */
       reEnableEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrackingTicket'
+       */
+      trackingTicket: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
