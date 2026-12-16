@@ -1,4 +1,5 @@
 export {
+  acknowledgeProtocolMessage,
   registerPoolPair,
   revokeConsentGrant,
   runDeployGate,
@@ -13,8 +14,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DeployGateCheck,
   DisabledFeatureEntry,
+  RepositoryAnchor,
   KanseiBlockRecord,
   KotobaConsentGrant,
+  SekaiShushuDomain,
   PoolPairDefinition,
   ProtocolMessage,
 } from './ontology/objects.js';

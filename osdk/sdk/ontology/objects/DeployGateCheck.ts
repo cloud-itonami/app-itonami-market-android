@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DisabledFeatureEntry } from './DisabledFeatureEntry.js';
-import type { PoolPairDefinition } from './PoolPairDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,33 @@ import type {
 
 export namespace DeployGateCheck {
   export type PropertyKeys =
-    | 'checkedAt'
+    | 'canonicalTargetId'
     | 'checkName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'executedAt'
     | 'executionMode'
     | 'failureMessage'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'passed'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly blockingFeature: $SingleLinkAccessor<DisabledFeatureEntry>;
-    readonly poolPairs: PoolPairDefinition.ObjectSet;
+    readonly blockedFeature: $SingleLinkAccessor<DisabledFeatureEntry>;
+    readonly verifiedEntries: DisabledFeatureEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,6 +71,12 @@ export namespace DeployGateCheck {
     /**
      *   property status: active
      *
+     *   display name: 'ExecutedAt'
+     */
+    readonly executedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,9 +95,21 @@ export namespace DeployGateCheck {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Passed'
      */
     readonly passed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +152,7 @@ export interface DeployGateCheck extends $ObjectTypeDefinition {
     strictProps: DeployGateCheck.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeployGateCheck';
-    description: 'A single check performed by the deploy-gate script before allowing Pages deployment.';
+    description: 'A single check executed by scripts/deploy-gate.mjs to determine whether CI may proceed with Pages deployment.';
     displayName: 'Deploy Gate Check';
     icon: {
       type: 'blueprint';
@@ -141,14 +161,14 @@ export interface DeployGateCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blockingFeature: $ObjectMetadata.Link<DisabledFeatureEntry, false>;
-      poolPairs: $ObjectMetadata.Link<PoolPairDefinition, true>;
+      blockedFeature: $ObjectMetadata.Link<DisabledFeatureEntry, false>;
+      verifiedEntries: $ObjectMetadata.Link<DisabledFeatureEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +177,9 @@ export interface DeployGateCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,6 +207,12 @@ export interface DeployGateCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExecutedAt'
+       */
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -205,9 +231,21 @@ export interface DeployGateCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Passed'
        */
       passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

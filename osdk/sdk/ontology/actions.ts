@@ -1,3 +1,4 @@
+export { acknowledgeProtocolMessage } from './actions/acknowledgeProtocolMessage.js';
 export { registerPoolPair } from './actions/registerPoolPair.js';
 export { revokeConsentGrant } from './actions/revokeConsentGrant.js';
 export { runDeployGate } from './actions/runDeployGate.js';

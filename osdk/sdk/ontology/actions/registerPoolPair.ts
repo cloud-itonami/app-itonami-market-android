@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPoolPair {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -45,7 +51,7 @@ export namespace registerPoolPair {
       displayName: 'FeeTier';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,8 +59,20 @@ export namespace registerPoolPair {
       nullable: false;
       type: 'string';
     };
-    poolAddress: {
-      displayName: 'PoolAddress';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tokenA: {
+      displayName: 'TokenA';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,17 +83,17 @@ export namespace registerPoolPair {
       nullable: true;
       type: 'integer';
     };
+    tokenB: {
+      displayName: 'TokenB';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     tokenBdecimals: {
       displayName: 'TokenBdecimals';
       multiplicity: false;
       nullable: true;
       type: 'integer';
-    };
-    tokenPair: {
-      displayName: 'TokenPair';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,11 @@ export namespace registerPoolPair {
   };
 
   /**
-   * Register a new Uniswap v3 pool pair with verified factory address and token decimals.
+   * Registers a new Uniswap v3 pool pair by verifying the factory address, token order, and decimals against a confirmed block.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +125,21 @@ export namespace registerPoolPair {
 
     readonly factoryAddress: ActionParam.PrimitiveType<'string'>;
 
-    readonly feeTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly feeTier?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly poolAddress: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tokenA: ActionParam.PrimitiveType<'string'>;
 
     readonly tokenAdecimals?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly tokenBdecimals?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly tokenB: ActionParam.PrimitiveType<'string'>;
 
-    readonly tokenPair: ActionParam.PrimitiveType<'string'>;
+    readonly tokenBdecimals?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerPoolPair {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new Uniswap v3 pool pair with verified factory address and token decimals.
+     * Registers a new Uniswap v3 pool pair by verifying the factory address, token order, and decimals against a confirmed block.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPoolPair.Params,
@@ -140,30 +164,33 @@ export namespace registerPoolPair {
 }
 
 /**
- * Register a new Uniswap v3 pool pair with verified factory address and token decimals.
+ * Registers a new Uniswap v3 pool pair by verifying the factory address, token order, and decimals against a confirmed block.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} factoryAddress
- * @param {ActionParam.PrimitiveType<"string">} [feeTier]
+ * @param {ActionParam.PrimitiveType<"integer">} [feeTier]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} poolAddress
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tokenA
  * @param {ActionParam.PrimitiveType<"integer">} [tokenAdecimals]
+ * @param {ActionParam.PrimitiveType<"string">} tokenB
  * @param {ActionParam.PrimitiveType<"integer">} [tokenBdecimals]
- * @param {ActionParam.PrimitiveType<"string">} tokenPair
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPoolPair extends ActionDefinition<registerPoolPair.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPoolPair';
-    description: 'Register a new Uniswap v3 pool pair with verified factory address and token decimals.';
+    description: 'Registers a new Uniswap v3 pool pair by verifying the factory address, token order, and decimals against a confirmed block.';
     displayName: 'Register Pool Pair';
     modifiedEntities: {
       PoolPairDefinition: {
